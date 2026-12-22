@@ -332,8 +332,8 @@ def run(url=None, module='default'):
     addon_id = split.netloc or os.path.basename(os.getcwd())
 
     addon_path = os.path.join(addons_dir, addon_id)
-    fragment = quote_plus(split.fragment, ':&=') if split.fragment else ''
-    query = quote_plus(split.query, ':&=') if split.query else ''
+    fragment = quote_plus(split.fragment, ':&=%+') if split.fragment else ''
+    query = quote_plus(split.query, ':&=%+') if split.query else ''
     filename = module + '.py'
     file_path = os.path.join(addon_path, filename)
 
@@ -590,7 +590,7 @@ def Addon_init(self, id=None):
             with open(os.path.join(self._info['profile'], 'settings.json'), 'rb') as f:
                 self._settings.update(json.load(f))
         except:
-            print("Failed to loat settings.json")
+            print("Failed to load settings.json")
 
     if not os.path.exists(self._info['profile']):
         os.makedirs(self._info['profile'])
@@ -980,7 +980,7 @@ def copy(src, dst):
 
 def listdir(path):
     if path.startswith('plugin://'):
-        output = run_plugin(unquote_plus(path))
+        output = run_plugin(path)
         return [], [x for x in output if x]
     else:
         return [], os.listdir(path)
